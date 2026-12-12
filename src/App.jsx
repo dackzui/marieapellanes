@@ -37,9 +37,6 @@ function App() {
 
   return (
     <div className="shell">
-      <a className="skip" href="#content">
-        Skip to content
-      </a>
       <aside className="rail">
         <button
           type="button"
