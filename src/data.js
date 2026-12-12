@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Marie Apellanes',
   title: 'Full Stack Developer',
-  location: 'Clyde, Victoria',
+  location: 'Melbourne, Australia',
   experience: '20 years of professional experience',
   summary:
     'Full stack developer with strong experience in cloud-based applications, automation, and website security. Designs and deploys serverless web solutions with REST APIs, databases, and third-party integrations, while supporting Microsoft Power Apps, SharePoint, Dataverse, Microsoft 365, and Entra ID. Brings Python, React, AWS, Git, and multidisciplinary team leadership to the work.',
