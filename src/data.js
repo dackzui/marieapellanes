@@ -8,7 +8,7 @@ export const profile = {
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/marieapellanes/' },
   ],
-  github: 'https://github.com/marieapellanes',
+  github: 'https://github.com/dackzui/',
 }
 
 export const practices = [
