@@ -23,6 +23,7 @@ const nav = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState('top')
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -32,6 +33,30 @@ function App() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
+
+  useEffect(() => {
+    const ids = nav.map((item) => item.href.slice(1))
+    const update = () => {
+      const line = window.scrollY + 120
+      let current = ids[0]
+      for (const id of ids) {
+        const section = document.getElementById(id)
+        if (!section) continue
+        const top = section.getBoundingClientRect().top + window.scrollY
+        if (top <= line) current = id
+      }
+      setActive((previous) => (previous === current ? previous : current))
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    window.addEventListener('hashchange', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      window.removeEventListener('hashchange', update)
+    }
+  }, [])
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -43,9 +68,10 @@ function App() {
           className="menu-toggle"
           aria-expanded={menuOpen}
           aria-controls="site-nav"
+          aria-label={menuOpen ? 'Close menu' : 'Menu'}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? 'Close' : 'Menu'}
+          <span className="hamburger" aria-hidden="true" />
         </button>
         <nav
           id="site-nav"
@@ -53,7 +79,12 @@ function App() {
           aria-label="Primary"
         >
           {nav.map((item) => (
-            <a key={item.href} href={item.href} onClick={closeMenu}>
+            <a
+              key={item.href}
+              href={item.href}
+              aria-current={active === item.href.slice(1) ? 'true' : undefined}
+              onClick={closeMenu}
+            >
               {item.label}
             </a>
           ))}
